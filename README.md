@@ -147,18 +147,38 @@ Actividades realizadas:
 
 El archivo contiene datos privados y no se publica en GitHub.
 
-### 🚧 Fase 3. Freebie Manager Mini v0.1
+### 🦋 Fase 3. Desarrollo del MVP con SQLite y Streamlit
 
-Próximo objetivo: desarrollar una primera aplicación funcional utilizando SQLite y Streamlit.
+**Estado: En desarrollo**
 
-Funcionalidades previstas:
+El objetivo de esta fase es transformar el inventario procesado en una aplicación funcional que permita consultar materiales, controlar las existencias y registrar la fabricación de freebies.
 
-- Consultar el inventario.
-- Registrar fabricaciones.
-- Descontar materiales utilizados.
-- Consultar movimientos de stock.
+**Funcionalidades implementadas:**
 
-Las funcionalidades adicionales se incorporarán progresivamente.
+- [x] Crear la base de datos local con SQLite.
+- [x] Crear las tablas `materials`, `productions` y `stock_movements`.
+- [x] Importar los 29 materiales del inventario limpio.
+- [x] Configurar las relaciones mediante claves foráneas.
+- [x] Implementar consultas SQL para recuperar materiales y categorías.
+- [x] Calcular el stock disponible a partir del stock inicial y los movimientos.
+- [x] Crear una interfaz web con Streamlit.
+- [x] Incorporar filtros por categoría y búsqueda por nombre o referencia.
+- [x] Crear un catálogo visual con fotografías enlazadas a Google Drive.
+- [x] Separar la navegación entre Inventario y Fabricaciones.
+
+**Funcionalidades pendientes:**
+
+- [ ] Completar el formulario de registro de fabricaciones.
+- [ ] Permitir seleccionar los materiales utilizados y sus cantidades.
+- [ ] Guardar fabricaciones y movimientos de stock en SQLite.
+- [ ] Validar las existencias antes de descontar materiales.
+- [ ] Incorporar un historial de fabricaciones y movimientos.
+- [ ] Reorganizar el código en módulos para facilitar su mantenimiento.
+- [ ] Mejorar el diseño visual de la aplicación.
+
+**Próximo objetivo:** completar un ciclo funcional de fabricación, desde el registro de un freebie hasta la actualización automática de las existencias, conservando el historial de movimientos.
+
+La base de datos SQLite y los archivos originales del inventario se mantienen en el entorno local y están excluidos del repositorio mediante `.gitignore`.
 
 
 ### 🔮 Futuras fases
@@ -170,19 +190,44 @@ Las funcionalidades adicionales se incorporarán progresivamente.
 - Desarrollo del catálogo visual.
 - Análisis de costes y dashboards interactivos.
 
+
 ## 📁 Estructura del proyecto
 
 ```text
 freebie-manager/
+│
+├── app/
+│   ├── database.py
+│   ├── import_inventory.py
+│   ├── queries.py
+│   └── streamlit_app.py
+│
 ├── data/
-notebooks/
-├── 01_inventory_exploration.ipynb
-└── 02_inventory_cleaning.ipynb
+│   ├── .gitkeep
+│   ├── freebie_inventory.xlsm
+│   ├── freebie_inventory_clean.csv
+│   └── freebie_manager.db
+│
+├── notebooks/
+│   ├── 01_inventory_exploration.ipynb
+│   └── 02_inventory_cleaning.ipynb
+│
 ├── .gitignore
 └── README.md
 ```
 
-La estructura se ampliará conforme avance el desarrollo.
+### Organización de los archivos
+
+- `app/database.py`: conexión a SQLite y creación de tablas.
+- `app/import_inventory.py`: importación de materiales desde CSV.
+- `app/queries.py`: consultas SQL del inventario y cálculo del stock.
+- `app/streamlit_app.py`: interfaz web de Freebie Manager.
+- `data/`: archivos originales, datos procesados y base de datos local.
+- `notebooks/`: exploración, limpieza y documentación del inventario.
+
+Los archivos de datos privados y la base de datos SQLite
+están excluidos del repositorio mediante `.gitignore`.
+
 
 ## 🔐 Privacidad de los datos
 
