@@ -115,16 +115,51 @@ Actividades realizadas:
 
 La exploración se ha realizado sin modificar el Excel original.
 
-### ⏳ Fase 2. Limpieza y preparación de datos
 
-Próximas tareas:
+### ✅ Fase 2. Limpieza y preparación de datos
 
-- Normalizar los nombres de las columnas.
-- Revisar los tipos de datos.
-- Preparar una estructura de inventario reutilizable.
-- Identificar campos obligatorios y opcionales.
-- Documentar las transformaciones.
-- Preparar los datos para su futura incorporación a una base de datos.
+**Notebook:** `02_inventory_cleaning.ipynb`
+
+Se ha completado la preparación del inventario inicial para su futura integración en Freebie Manager Mini.
+
+Actividades realizadas:
+
+- Eliminación de columnas innecesarias.
+- Normalización y simplificación de nombres.
+- Revisión de tipos de datos.
+- Aplicación de la regla de stock inicial.
+- Preparación de cantidades para consumos decimales.
+- Validación de unidades de inventario.
+- Selección de los campos necesarios para la aplicación.
+- Exportación del inventario preparado a CSV.
+
+**Resultados:**
+
+- 29 materiales preparados.
+- 12 columnas seleccionadas.
+- 0 referencias duplicadas.
+- 0 referencias vacías.
+- 0 materiales sin stock inicial.
+- 0 cantidades negativas.
+- 0 unidades no reconocidas.
+
+**Dataset generado:** `data/freebie_inventory_clean.csv`
+
+El archivo contiene datos privados y no se publica en GitHub.
+
+### 🚧 Fase 3. Freebie Manager Mini v0.1
+
+Próximo objetivo: desarrollar una primera aplicación funcional utilizando SQLite y Streamlit.
+
+Funcionalidades previstas:
+
+- Consultar el inventario.
+- Registrar fabricaciones.
+- Descontar materiales utilizados.
+- Consultar movimientos de stock.
+
+Las funcionalidades adicionales se incorporarán progresivamente.
+
 
 ### 🔮 Futuras fases
 
@@ -140,8 +175,9 @@ Próximas tareas:
 ```text
 freebie-manager/
 ├── data/
-├── notebooks/
-│   └── 01_inventory_exploration.ipynb
+notebooks/
+├── 01_inventory_exploration.ipynb
+└── 02_inventory_cleaning.ipynb
 ├── .gitignore
 └── README.md
 ```
