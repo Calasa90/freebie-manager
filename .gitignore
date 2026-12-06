@@ -1,0 +1,24 @@
+
+# Archivos de inventario y datos privados
+data/*
+!data/.gitkeep
+
+# Archivos Excel
+*.xlsx
+*.xlsm
+*.xls
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Configuración local
+.env
+.vscode/
