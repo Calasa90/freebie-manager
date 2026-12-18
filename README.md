@@ -1,10 +1,9 @@
+# 🦋 Freebie Manager
 
-# 📦 Freebie Manager
+### Inventario de materiales, producción artesanal y gestión de freebies
 
-### Gestión visual de inventario, creaciones artesanales y análisis de datos
-
-**Estado:** 🚧 En desarrollo  
-**Tipo:** Proyecto personal | Portfolio Data Analytics  
+**Estado:** 🟡 MVP v1.0 en validación funcional  
+**Tipo:** Proyecto personal · Portfolio Data Analytics  
 **Autora:** AMRA
 
 ---
@@ -15,235 +14,176 @@ Freebie Manager nace de una necesidad personal: organizar y visualizar los mater
 
 Con el tiempo fui acumulando cuentas, borlas, cordones, anillas y otros accesorios, y resultaba complicado recordar qué materiales tenía, dónde estaban guardados y qué podía crear con ellos.
 
-La idea inicial fue construir un inventario visual que facilitara la consulta de materiales y ayudara a aprovechar los recursos disponibles.
-
-A partir de esta necesidad, el proyecto evolucionó hacia una aplicación de gestión que permitirá organizar materiales, diseñar creaciones, controlar existencias y preparar regalos personalizados.
-
-El cálculo de costes y el análisis de datos se incorporan como funcionalidades complementarias.
+La idea inicial fue construir un inventario visual que facilitara la consulta de materiales y ayudara a aprovechar los recursos disponibles. El proyecto evolucionó hacia una aplicación local para **registrar compras y existencias, fabricar freebies, conservar diseños reutilizables y gestionar entregas**. El cálculo de costes y el análisis de datos complementan esa gestión.
 
 ## 🎯 Objetivos
 
-### Objetivo principal
-
-Desarrollar una aplicación en Python que permita gestionar materiales de manualidades mediante un inventario visual, facilitando su consulta, organización y utilización en nuevas creaciones.
-
-### Objetivos específicos
-
-- Centralizar la información de los materiales.
-- Consultar fotografías, cantidades y ubicaciones.
-- Buscar materiales mediante filtros.
-- Crear y guardar diseños de freebies.
-- Registrar unidades fabricadas y sus variantes.
-- Controlar el consumo y las existencias.
-- Organizar freebies terminados.
-- Preparar regalos personalizados.
-- Identificar materiales pendientes de comprar.
-- Calcular costes de producción.
-- Analizar inventario, consumo y producción.
-
-Estas funcionalidades se incorporarán progresivamente.
+- Centralizar materiales, cantidades, ubicaciones y referencias.
+- Registrar nuevos materiales, reposiciones y ajustes de inventario.
+- Consultar y buscar materiales mediante filtros.
+- Registrar fabricaciones y descontar automáticamente sus consumos.
+- Guardar diseños reutilizables con recetas por unidad.
+- Consultar existencias de freebies terminados y fabricar más desde un diseño.
+- Registrar regalos y entregas sin descontar materiales por segunda vez.
+- Estimar costes por diseño a partir de los precios de materiales.
+- Utilizar los datos generados para futuros análisis de inventario y producción.
 
 ## 🛠️ Tecnologías
 
-| Tecnología | Aplicación |
+| Tecnología | Uso |
 |---|---|
-| Python | Procesamiento de datos y desarrollo |
-| Pandas | Exploración, limpieza y transformación |
-| Jupyter Notebook | Análisis y documentación |
-| Excel | Fuente inicial de datos |
+| Python | Lógica de la aplicación |
+| SQLite / SQL | Almacenamiento relacional, consultas y movimientos |
+| Streamlit | Interfaz web local |
+| Pandas | Preparación de datos y tablas en la interfaz |
+| Excel y CSV | Fuente inicial del inventario |
+| Jupyter Notebook | Exploración, limpieza y documentación |
 | Git y GitHub | Control de versiones |
-| SQL / SQLite | Base de datos prevista |
-| Streamlit | Interfaz visual prevista |
-| Plotly | Visualizaciones previstas |
+
+**Posibles ampliaciones:** Plotly y dashboards de análisis. No forman parte del MVP actual.
 
 ## 📊 Dataset inicial
 
-El proyecto parte de un inventario personal de materiales elaborado en Excel.
+El proyecto partió de un inventario personal en Excel:
 
-### Características
+- **29 referencias** de materiales.
+- **5 categorías**: cuentas (20), anillas (4), borlas (3), bolsas (1) y cordones (1).
+- **7 ubicaciones** de almacenamiento.
+- **3 unidades** de inventario: piezas, gramos y metros.
+- **29 enlaces** a fotografías en Google Drive.
 
-- 29 referencias de materiales.
-- 5 categorías.
-- 7 ubicaciones de almacenamiento.
-- 3 unidades de inventario: piezas, gramos y metros.
-- 29 enlaces a fotografías almacenadas en Google Drive.
-
-### Categorías
-
-| Categoría | Referencias |
-|---|---:|
-| Cuentas | 20 |
-| Anillas | 4 |
-| Borlas | 3 |
-| Bolsas | 1 |
-| Cordones | 1 |
-| **Total** | **29** |
-
-El archivo Excel original no se publica en el repositorio.
+Los archivos originales del inventario y la base de datos personal no se publican en el repositorio.
 
 ## 🧪 Desarrollo del proyecto
 
-### ✅ Fase 1. Exploración inicial del inventario
+### ✅ Fase 1. Exploración inicial
 
 **Notebook:** `01_inventory_exploration.ipynb`
 
-Se ha realizado una primera exploración del inventario utilizando Python y Pandas.
+Se importó el Excel y se revisaron dimensiones, tipos de datos, valores nulos, referencias duplicadas, stock inicial, categorías, ubicaciones, unidades, enlaces de fotografías y costes.
 
-Actividades realizadas:
-
-- Importación del archivo Excel.
-- Exploración de dimensiones y tipos de datos.
-- Identificación de valores nulos.
-- Revisión de columnas adicionales.
-- Comprobación de referencias duplicadas.
-- Creación de una columna de stock inicial.
-- Validación de cantidades y precios.
-- Análisis de categorías y ubicaciones.
-- Revisión de unidades de inventario.
-- Comprobación de enlaces a fotografías.
-- Validación de costes unitarios.
-
-**Resultados:**
+**Resultados documentados en la exploración:**
 
 - 0 referencias duplicadas.
 - 0 materiales sin stock inicial asignado.
 - 0 cantidades iniciales negativas.
-- 0 enlaces a fotografías ausentes.
-- 0 enlaces duplicados.
+- 0 enlaces a fotografías ausentes o duplicados.
 - 0 inconsistencias de precios detectadas en las comprobaciones realizadas.
 - 0 diferencias de costes unitarios superiores a 0,01 €.
 
-La exploración se ha realizado sin modificar el Excel original.
+La exploración no modificó el Excel original.
 
-
-### ✅ Fase 2. Limpieza y preparación de datos
+### ✅ Fase 2. Limpieza y preparación
 
 **Notebook:** `02_inventory_cleaning.ipynb`
 
-Se ha completado la preparación del inventario inicial para su futura integración en Freebie Manager Mini.
+Se eliminaron columnas innecesarias, normalizaron nombres, revisaron tipos, validaron unidades y cantidades, y preparó el inventario para su importación.
 
-Actividades realizadas:
+**Dataset generado:** `data/freebie_inventory_clean.csv` (privado).
 
-- Eliminación de columnas innecesarias.
-- Normalización y simplificación de nombres.
-- Revisión de tipos de datos.
-- Aplicación de la regla de stock inicial.
-- Preparación de cantidades para consumos decimales.
-- Validación de unidades de inventario.
-- Selección de los campos necesarios para la aplicación.
-- Exportación del inventario preparado a CSV.
+**Resultados documentados:** 29 materiales, 12 columnas, sin referencias duplicadas o vacías, sin cantidades negativas y sin unidades no reconocidas.
 
-**Resultados:**
+### 🟡 Fase 3. MVP con SQLite y Streamlit
 
-- 29 materiales preparados.
-- 12 columnas seleccionadas.
-- 0 referencias duplicadas.
-- 0 referencias vacías.
-- 0 materiales sin stock inicial.
-- 0 cantidades negativas.
-- 0 unidades no reconocidas.
+Se implementó una aplicación local con cuatro módulos principales. **El desarrollo está realizado; la validación completa con el inventario personal sigue pendiente.**
 
-**Dataset generado:** `data/freebie_inventory_clean.csv`
+| Módulo | Funcionalidades implementadas |
+|---|---|
+| 📦 Inventario | Consulta, búsqueda, filtros, alta de materiales, reposiciones, ajustes y edición de fichas |
+| 🧵 Fabricaciones | Nombre, código, unidades, receta por unidad, cálculo de consumos, validación de stock y registro |
+| 🎨 Diseños | Catálogo, fotografía propia, receta reutilizable, stock de producto terminado, coste estimado y opción de fabricar más |
+| 🎁 Entregas | Registro de cantidades, fecha, destinatario opcional, observaciones e historial |
 
-El archivo contiene datos privados y no se publica en GitHub.
+### 🔄 Flujo de datos y existencias
 
-### 🦋 Fase 3. Desarrollo del MVP con SQLite y Streamlit
+1. **Entrada:** se crea un material o se registra una reposición.
+2. **Fabricación:** se seleccionan materiales por unidad y una cantidad de freebies; se comprueba disponibilidad y se registran consumos negativos.
+3. **Diseño:** opcionalmente se conserva una receta reutilizable. Guardar un diseño **no crea stock**.
+4. **Nueva fabricación desde diseño:** se reutiliza la receta, se descuentan materiales y aumentan las unidades terminadas.
+5. **Entrega:** se descuentan unidades del freebie terminado, **sin descontar otra vez los materiales**.
 
-**Estado: En desarrollo**
+**Stock de material** = stock inicial + suma de movimientos de material.  
+**Stock de un diseño** = unidades fabricadas vinculadas − unidades entregadas.  
+**Coste estimado por unidad** = suma de cantidades de receta × coste unitario actual de cada material.
 
-El objetivo de esta fase es transformar el inventario procesado en una aplicación funcional que permita consultar materiales, controlar las existencias y registrar la fabricación de freebies.
+Los costes son **estimaciones de materiales**, no incluyen mano de obra ni otros gastos. Si falta el precio de algún material, la estimación puede estar incompleta. Los materiales medidos en gramos o metros requieren cantidades y unidades coherentes.
 
-**Funcionalidades implementadas:**
+## 🗃️ Modelo de datos
 
-- [x] Crear la base de datos local con SQLite.
-- [x] Crear las tablas `materials`, `productions` y `stock_movements`.
-- [x] Importar los 29 materiales del inventario limpio.
-- [x] Configurar las relaciones mediante claves foráneas.
-- [x] Implementar consultas SQL para recuperar materiales y categorías.
-- [x] Calcular el stock disponible a partir del stock inicial y los movimientos.
-- [x] Crear una interfaz web con Streamlit.
-- [x] Incorporar filtros por categoría y búsqueda por nombre o referencia.
-- [x] Crear un catálogo visual con fotografías enlazadas a Google Drive.
-- [x] Separar la navegación entre Inventario y Fabricaciones.
+| Tabla | Responsabilidad |
+|---|---|
+| `materials` | Fichas y stock inicial de materiales |
+| `stock_movements` | Entradas, consumos y ajustes |
+| `productions` | Lotes fabricados y vínculo opcional con diseños |
+| `production_materials` | Materiales y cantidades utilizadas en cada lote |
+| `designs` | Catálogo de modelos reutilizables |
+| `design_materials` | Recetas de materiales por unidad |
+| `freebie_deliveries` | Salidas de freebies terminados |
 
-**Funcionalidades pendientes:**
+Las operaciones que modifican existencias se diseñaron para conservar el historial mediante movimientos. El esquema se crea o amplía desde `app/database.py`.
 
-- [ ] Completar el formulario de registro de fabricaciones.
-- [ ] Permitir seleccionar los materiales utilizados y sus cantidades.
-- [ ] Guardar fabricaciones y movimientos de stock en SQLite.
-- [ ] Validar las existencias antes de descontar materiales.
-- [ ] Incorporar un historial de fabricaciones y movimientos.
-- [ ] Reorganizar el código en módulos para facilitar su mantenimiento.
-- [ ] Mejorar el diseño visual de la aplicación.
-
-**Próximo objetivo:** completar un ciclo funcional de fabricación, desde el registro de un freebie hasta la actualización automática de las existencias, conservando el historial de movimientos.
-
-La base de datos SQLite y los archivos originales del inventario se mantienen en el entorno local y están excluidos del repositorio mediante `.gitignore`.
-
-
-### 🔮 Futuras fases
-
-- Gestión de diseños y creaciones.
-- Registro de fabricación y movimientos de stock.
-- Gestión de regalos y destinatarios.
-- Planificación de compras y reservas.
-- Desarrollo del catálogo visual.
-- Análisis de costes y dashboards interactivos.
-
-
-## 📁 Estructura del proyecto
+## 📁 Estructura principal
 
 ```text
 freebie-manager/
-│
 ├── app/
-│   ├── database.py
-│   ├── import_inventory.py
-│   ├── queries.py
-│   └── streamlit_app.py
-│
-├── data/
-│   ├── .gitkeep
-│   ├── freebie_inventory.xlsm
-│   ├── freebie_inventory_clean.csv
-│   └── freebie_manager.db
-│
+│   ├── database.py          # Conexión, tablas y migraciones
+│   ├── import_inventory.py  # Importación inicial desde CSV
+│   ├── queries.py           # Consultas y operaciones de negocio
+│   └── streamlit_app.py     # Interfaz Streamlit
+├── data/                    # Datos locales y fotografías (privados)
 ├── notebooks/
 │   ├── 01_inventory_exploration.ipynb
 │   └── 02_inventory_cleaning.ipynb
-│
 ├── .gitignore
 └── README.md
 ```
 
-### Organización de los archivos
+> El contenido real de `data/` puede incluir `freebie_manager.db`, archivos de inventario y fotografías. Estos archivos personales deben mantenerse fuera del control de versiones.
 
-- `app/database.py`: conexión a SQLite y creación de tablas.
-- `app/import_inventory.py`: importación de materiales desde CSV.
-- `app/queries.py`: consultas SQL del inventario y cálculo del stock.
-- `app/streamlit_app.py`: interfaz web de Freebie Manager.
-- `data/`: archivos originales, datos procesados y base de datos local.
-- `notebooks/`: exploración, limpieza y documentación del inventario.
+## 🚀 Ejecución local
 
-Los archivos de datos privados y la base de datos SQLite
-están excluidos del repositorio mediante `.gitignore`.
+Desde la carpeta raíz del proyecto, con Python instalado:
 
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install streamlit pandas
+python app/database.py
+python -m streamlit run app/streamlit_app.py
+```
 
-## 🔐 Privacidad de los datos
+En Windows, si PowerShell no permite activar el entorno virtual, puede utilizarse directamente `.\.venv\Scripts\python.exe` en los comandos.
 
-El inventario original contiene información personal de organización y enlaces a fotografías almacenadas en Google Drive.
+**Importante:** crear las tablas no importa automáticamente el inventario privado. Para reproducir los datos iniciales se necesita el CSV local y el proceso de importación correspondiente. Una instalación nueva puede comenzar con el inventario vacío.
 
-Por este motivo, los archivos originales de datos se mantienen fuera del repositorio público mediante `.gitignore`.
+## 🔐 Privacidad y copias de seguridad
 
-Los notebooks publicados se preparan sin incluir resultados que expongan información privada.
+- La base de datos SQLite contiene el inventario personal y se conserva localmente.
+- Los archivos originales de Excel/CSV y las fotografías privadas no deben subirse al repositorio público.
+- Antes de probar altas, fabricaciones, ajustes o entregas, crear una copia de `data/freebie_manager.db`.
+- Los enlaces de Google Drive pueden requerir permisos y no siempre permiten mostrar miniaturas dentro de Streamlit.
 
-## 🚀 Evolución del proyecto
+## 🧪 Validación pendiente
 
-Freebie Manager es un proyecto de aprendizaje y desarrollo incremental.
+La interfaz principal ya se ha revisado visualmente, pero **no se declara aún validado el circuito completo sobre la base de datos personal**. La siguiente prueba funcional debe comprobar:
 
-Su finalidad es combinar una necesidad personal real con la aplicación práctica de conocimientos de programación, gestión de bases de datos y análisis de información.
+- Alta de un material y reposición de uno existente.
+- Fabricación con varios materiales y cantidades por unidad.
+- Descuento correcto del stock de materiales.
+- Creación de un diseño y consulta de su stock y coste.
+- Nueva fabricación desde el diseño.
+- Entrega de una unidad y reducción del stock terminado.
+- Persistencia tras reiniciar Streamlit y comportamiento ante errores.
 
-El proyecto evolucionará progresivamente conforme se incorporen nuevas funcionalidades y herramientas.
+## 🔮 Mejoras futuras
+
+- Resolver la visualización de algunas fotografías de Google Drive.
+- Mejorar la gestión y presentación de imágenes de materiales y diseños.
+- Revisar costes y unidades complejas, especialmente gramos.
+- Ampliar el seguimiento de fabricaciones sin diseño asociado.
+- Añadir indicadores, gráficos y análisis de compras, consumo, costes y entregas.
+- Mejorar pruebas automatizadas y experiencia visual.
 
 ---
 
