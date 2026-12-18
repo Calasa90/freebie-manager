@@ -2,8 +2,7 @@
 import streamlit as st
 import pandas as pd
 
-from queries import get_materials_with_stock
-
+from queries import get_materials_with_stock, get_available_materials
 
 # ==========================================
 # CONFIGURACIÓN DE LA APLICACIÓN
@@ -42,6 +41,7 @@ if section == "📦 Inventario":
     # Columnas de nuestra consulta
 
     columns = [
+        "ID",
         "Referencia",
         "Nombre",
         "Categoría",
@@ -207,11 +207,102 @@ if section == "📦 Inventario":
 
 elif section == "🧵 Fabricaciones":
 
-    st.subheader("🧵 Fabricaciones")
+    st.subheader("🧵 Registrar fabricación")
 
-    st.info(
-        "Próximamente podremos registrar "
-        "nuestros freebies."
+    # Recuperar materiales disponibles desde SQLite
+    available_materials = get_available_materials()
+
+    # Lista temporal de materiales para la fabricación
+    if "production_materials" not in st.session_state:
+        st.session_state.production_materials = []
+
+    # Crear un diccionario para identificar los materiales
+    materials_dict = {
+        material[0]: material
+        for material in available_materials
+    }
+
+    # Selector de materiales
+    selected_material_id = st.selectbox(
+        "Selecciona un material",
+        options=list(materials_dict.keys()),
+        format_func=lambda material_id: (
+            f"{materials_dict[material_id][2]} "
+            f"({materials_dict[material_id][1]})"
+        ),
+        index=None,
+        placeholder="Elige un material..."
     )
 
+        # Mostrar información del material seleccionado
+    if selected_material_id is not None:
 
+        selected_material = materials_dict[selected_material_id]
+
+        # Crear dos columnas: imagen e información
+        col_image, col_info = st.columns([1, 2])
+
+        # ======================================
+        # FOTOGRAFÍA DEL MATERIAL
+        # ======================================
+
+        with col_image:
+
+            image_url = selected_material[5]
+
+            if image_url:
+
+                if "/d/" in image_url:
+
+                    file_id = (
+                        image_url.split("/d/")[1]
+                        .split("/")[0]
+                    )
+
+                    direct_url = (
+                        "https://drive.google.com/thumbnail"
+                        f"?id={file_id}&sz=w400"
+                    )
+
+                    st.image(
+                        direct_url,
+                        width="stretch"
+                    )
+
+                st.link_button(
+                    "📸 Ver en Drive",
+                    image_url
+                )
+
+            else:
+                st.info("Sin fotografía disponible")
+
+        # ======================================
+        # INFORMACIÓN DEL MATERIAL
+        # ======================================
+
+        with col_info:
+
+            st.write(f"**Material:** {selected_material[2]}")
+            st.write(f"**Referencia:** {selected_material[1]}")
+
+            st.metric(
+                "📦 Stock disponible",
+                f"{selected_material[4]:g} {selected_material[3]}"
+            )
+            
+            # Cantidad de material utilizada
+            consumed_quantity = st.number_input(
+                "Cantidad utilizada",
+                min_value=0.0,
+                max_value=float(selected_material[4]),
+                value=0.0,
+                step=1.0,
+                help="Cantidad de material que se utilizará en la fabricación."
+            )
+
+            if consumed_quantity > 0:
+                st.success(
+                    f"Se utilizarán {consumed_quantity:g} "
+                    f"{selected_material[3]} de este material."
+                )  

@@ -23,6 +23,7 @@ def get_materials_with_stock():
     with get_connection() as conn:
         cursor = conn.execute("""
             SELECT
+                m.id,
                 m.referencia,
                 m.nombre,
                 m.categoria,
@@ -62,6 +63,28 @@ def get_all_materials():
 
         return cursor.fetchall()
 
+def get_available_materials():
+    """Devuelve los materiales con stock disponible para fabricar."""
+
+    with get_connection() as conn:
+        cursor = conn.execute("""
+            SELECT
+                m.id,
+                m.referencia,
+                m.nombre,
+                m.unidad,
+                m.stock_inicial + COALESCE(SUM(sm.cantidad), 0)
+                    AS stock_disponible,
+                m.imagen_url
+            FROM materials AS m
+            LEFT JOIN stock_movements AS sm
+                ON m.id = sm.material_id
+            GROUP BY m.id
+            HAVING stock_disponible > 0
+            ORDER BY m.nombre
+        """)
+
+        return cursor.fetchall()
 
 if __name__ == "__main__":
     resultados = get_materials_by_category()
