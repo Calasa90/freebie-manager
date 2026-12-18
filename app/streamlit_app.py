@@ -160,8 +160,8 @@ if section == "📦 Inventario":
                         )
 
                         direct_url = (
-                            "https://drive.google.com/thumbnail"
-                            f"?id={file_id}&sz=w400"
+                            "https://drive.google.com/uc"
+                            f"?export=view&id={file_id}"
                         )
 
                         st.image(
@@ -206,10 +206,34 @@ if section == "📦 Inventario":
 # ==========================================
 
 elif section == "🧵 Fabricaciones":
-
     st.subheader("🧵 Registrar fabricación")
 
-    # Recuperar materiales disponibles desde SQLite
+    # Datos generales de la fabricación
+    st.markdown("### 📝 Datos del freebie")
+
+    production_name = st.text_input(
+        "Nombre del freebie",
+        placeholder="Ej. Llavero BTS Purple"
+    )
+
+    production_code = st.text_input(
+        "Código del freebie",
+        placeholder="Ej. BTS-PUR-001"
+    )
+
+    production_quantity = st.number_input(
+        "Unidades fabricadas",
+        min_value=1,
+        value=1,
+        step=1
+    )
+
+    save_as_design = st.checkbox(
+        "🎨 Guardar también como diseño reutilizable"
+    )
+
+    st.divider()
+
     available_materials = get_available_materials()
 
     # Lista temporal de materiales para la fabricación
@@ -260,9 +284,9 @@ elif section == "🧵 Fabricaciones":
                     )
 
                     direct_url = (
-                        "https://drive.google.com/thumbnail"
-                        f"?id={file_id}&sz=w400"
-                    )
+                        "https://drive.google.com/uc"
+                        f"?export=view&id={file_id}"
+)
 
                     st.image(
                         direct_url,
@@ -306,3 +330,47 @@ elif section == "🧵 Fabricaciones":
                     f"Se utilizarán {consumed_quantity:g} "
                     f"{selected_material[3]} de este material."
                 )  
+
+            # Añadir material a la fabricación
+            if st.button("➕ Añadir material"):
+
+                if consumed_quantity > 0:
+
+                    st.session_state.production_materials.append({
+                        "material_id": selected_material_id,
+                        "nombre": selected_material[2],
+                        "cantidad": consumed_quantity,
+                        "unidad": selected_material[3]
+                    })
+
+                    st.success("Material añadido a la fabricación.")
+
+                else:
+                    st.warning("Introduce una cantidad mayor que cero.")
+
+                # ======================================
+                # MATERIALES AÑADIDOS A LA FABRICACIÓN
+                # ======================================
+
+
+                    # MATERIALES AÑADIDOS A LA FABRICACIÓN
+
+                st.subheader("📋 Materiales de la fabricación")
+
+                if st.session_state.production_materials:
+
+                    df_production = pd.DataFrame(
+                        st.session_state.production_materials
+                    )
+
+                    st.dataframe(
+                        df_production[
+                            ["nombre", "cantidad", "unidad"]
+                        ],
+                        hide_index=True,
+                        width="stretch"
+                    )
+
+                else:
+                    st.info("Todavía no has añadido materiales.")
+
